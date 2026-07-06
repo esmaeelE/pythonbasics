@@ -1,0 +1,10 @@
+[book]
+title = "Python Basics"
+description = "Practical Python tutorials with working examples — from the basics to Flask, Pandas, machine learning and more."
+authors = ["pythonbasics.org"]
+language = "en"
+src = "src"
+
+[output.html]
+default-theme = "light"
+git-repository-url = ""

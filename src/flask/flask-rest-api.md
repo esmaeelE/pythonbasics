@@ -186,3 +186,82 @@ Flask supports GET, POST, PUT, DELETE, PATCH and others via the `methods` parame
 
 **How do you return JSON from a Flask route?**
 Use `from flask import jsonify` and return `jsonify(data)`.
+
+## Practice Exercises
+
+### Exercise 1: Book API
+
+Create a REST API for managing a collection of books with all CRUD operations:
+
+<details>
+<summary>Solution</summary>
+
+```python
+from flask import Flask, request, jsonify
+
+app = Flask(__name__)
+
+books = [
+    {"id": 1, "title": "1984", "author": "Orwell"},
+    {"id": 2, "title": "Dune", "author": "Herbert"},
+]
+next_id = 3
+
+@app.route("/api/books", methods=["GET"])
+def list_books():
+    return jsonify(books)
+
+@app.route("/api/books/<int:book_id>", methods=["GET"])
+def get_book(book_id):
+    book = next((b for b in books if b["id"] == book_id), None)
+    if not book:
+        return jsonify({"error": "Not found"}), 404
+    return jsonify(book)
+
+@app.route("/api/books", methods=["POST"])
+def create_book():
+    global next_id
+    data = request.get_json()
+    book = {"id": next_id, "title": data["title"], "author": data["author"]}
+    books.append(book)
+    next_id += 1
+    return jsonify(book), 201
+
+@app.route("/api/books/<int:book_id>", methods=["DELETE"])
+def delete_book(book_id):
+    global books
+    books = [b for b in books if b["id"] != book_id]
+    return jsonify({"message": "Deleted"})
+```
+
+</details>
+
+### Exercise 2: API with Pagination
+
+Add pagination to the books list endpoint:
+
+<details>
+<summary>Solution</summary>
+
+```python
+@app.route("/api/books", methods=["GET"])
+def list_books():
+    page = int(request.args.get("page", 1))
+    per_page = int(request.args.get("per_page", 10))
+    start = (page - 1) * per_page
+    end = start + per_page
+    return jsonify({
+        "books": books[start:end],
+        "total": len(books),
+        "page": page,
+        "per_page": per_page,
+    })
+```
+
+</details>
+
+## Next Steps
+
+- [FastAPI First API](../fastapi/fastapi-first-api.md) — modern API framework
+- [Flask SQLAlchemy](./flask-sqlalchemy.md) — database integration
+- [Testing](./flask-testing.md) — API testing

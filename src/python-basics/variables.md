@@ -85,6 +85,69 @@ Try the exercises below:
 2. Make a program that solves and shows the summation of 64 + 32.
 3. Do the same as in 2, but make it sum x + y.
 
+<details>
+<summary>Solutions</summary>
+
+**Exercise 1:** Display several numbers
+```python
+a = 10
+b = 20
+c = 30
+print(a, b, c)  # 10 20 30
+print(f"Numbers: {a}, {b}, {c}")  # Numbers: 10, 20, 30
+```
+
+**Exercise 2:** Sum 64 + 32
+```python
+result = 64 + 32
+print(f"64 + 32 = {result}")  # 64 + 32 = 96
+```
+
+**Exercise 3:** Sum x + y
+```python
+x = 64
+y = 32
+result = x + y
+print(f"{x} + {y} = {result}")  # 64 + 32 = 96
+
+# Or with user input
+x = int(input("Enter x: "))
+y = int(input("Enter y: "))
+print(f"Sum: {x + y}")
+```
+</details>
+
+## Best Practices
+
+- ✅ **Use descriptive names:** `user_age` instead of `a`
+- ✅ **Use snake_case** for variables (PEP 8 convention)
+- ⚠️ **Avoid single letters** except in short loops (`for i in range(n)`)
+- ⚠️ **Don't shadow built-ins:** avoid names like `list`, `str`, `sum`, `id`
+
+## Common Pitfalls
+
+- ⚠️ **UnboundLocalError:** modifying a global variable inside a function requires `global`:
+  ```python
+  count = 0
+  def increment():
+      global count
+      count += 1
+  ```
+- ⚠️ **Mutable default arguments:**
+  ```python
+  # ❌ Bad: list is shared between calls
+  def add_item(item, items=[]):
+      items.append(item)
+      return items
+
+  # ✅ Good
+  def add_item(item, items=None):
+      if items is None:
+          items = []
+      items.append(item)
+      return items
+  ```
+
 ## Frequently Asked Questions
 
 **How do you declare a variable in Python?**
@@ -95,3 +158,9 @@ Python supports integers, floats, strings, booleans, lists, tuples, dictionaries
 
 **Are Python variables case sensitive?**
 Yes. `name` and `Name` are two different variables.
+
+## Next Steps
+
+- [Strings & Text Processing](./strings.md) — Work with text
+- [Functions](./functions.md) — Organize code into reusable blocks
+- [Modern Python: Type Hints](./modern-python.md) — Add type annotations

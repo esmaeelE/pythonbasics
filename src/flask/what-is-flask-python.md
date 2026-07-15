@@ -75,3 +75,69 @@ Yes. Flask has a simple API and minimal setup, making it ideal for learning web 
 
 **Is Flask better than Django?**
 It depends on the project. Flask is minimal and flexible, while Django is a full-featured framework with more built-in tools.
+
+## Practice Exercises
+
+### Exercise 1: Flask vs Django
+
+When would you choose Flask over Django?
+
+<details>
+<summary>Solution</summary>
+
+**Choose Flask when:**
+- Building a small API or microservice
+- You want full control over architecture
+- Learning web development
+- Building a prototype quickly
+
+**Choose Django when:**
+- Building a full-featured web app (blog, e-commerce)
+- You need built-in admin, ORM, auth
+- Working with a team that needs conventions
+- Building something with complex data models
+
+</details>
+
+### Exercise 2: Hello World Variations
+
+Create 3 different Flask Hello World endpoints:
+
+<details>
+<summary>Solution</summary>
+
+```python
+from flask import Flask, jsonify
+
+app = Flask(__name__)
+
+@app.route("/")
+def hello():
+    return "Hello World!"
+
+@app.route("/json")
+def hello_json():
+    return jsonify({"message": "Hello World!"})
+
+@app.route("/html")
+def hello_html():
+    return """
+    <html>
+    <body>
+        <h1>Hello World!</h1>
+        <p>This is a Flask app.</p>
+    </body>
+    </html>
+    """
+
+if __name__ == "__main__":
+    app.run(debug=True)
+```
+
+</details>
+
+## Next Steps
+
+- [Flask Hello World](./flask-tutorial-hello-world.md) — build your first app
+- [Flask Routes](./flask-tutorial-routes.md) — URL routing
+- [Flask vs Django](./flask-vs-django.md) — detailed comparison

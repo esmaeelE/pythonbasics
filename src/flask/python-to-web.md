@@ -39,3 +39,47 @@ That's it — that's how easy it is to put your Python Flask App online.
 ![Run Flask online](https://pythonbasics.org/wp-content/uploads/2020/02/python-flask-app-online.png)
 
 From here you can use the built-in browser-based editor and bash consoles, and you can use git, mercurial and other VCSs to push and pull your code.
+
+## Practice Exercises
+
+### Exercise 1: Deploy to PythonAnywhere
+
+Follow the steps to deploy a Flask "Hello World" app to PythonAnywhere. Write down the steps:
+
+<details>
+<summary>Solution</summary>
+
+1. Sign up at pythonanywhere.com
+2. Click "Web" tab → "Add a new web app"
+3. Select Flask → choose Python version
+4. Edit `mysite/flask_app.py` with your code
+5. Click "Reload" to restart the app
+6. Visit your-app.pythonanywhere.com
+
+</details>
+
+### Exercise 2: Environment Variables
+
+How would you use environment variables on PythonAnywhere for secrets?
+
+<details>
+<summary>Solution</summary>
+
+Use the "Files" tab or bash console to create a `.env` file, then load it in your app:
+
+```python
+import os
+from dotenv import load_dotenv
+
+load_dotenv()  # loads from .env
+secret_key = os.environ.get("SECRET_KEY")
+db_url = os.environ.get("DATABASE_URL")
+```
+
+</details>
+
+## Next Steps
+
+- [Deploy Flask App](./deploy-flask-app.md) — production deployment
+- [Flask Testing](./flask-testing.md) — testing before deployment
+- [FastAPI First API](../fastapi/fastapi-first-api.md) — alternative framework

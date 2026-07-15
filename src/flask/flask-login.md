@@ -313,3 +313,99 @@ It restricts a route to authenticated users only, redirecting others to the logi
 
 **How does Flask-Login store user sessions?**
 Flask-Login stores the user ID in a secure, signed cookie session.
+
+## Practice Exercises
+
+### Exercise 1: Simple Login System
+
+Create a Flask app with login, logout, and a protected route:
+
+<details>
+<summary>Solution</summary>
+
+```python
+from flask import Flask, redirect, url_for, request, session
+from functools import wraps
+
+app = Flask(__name__)
+app.secret_key = "secret-key"
+
+# Simple user store
+users = {"admin": {"password": "secret"}}
+
+def login_required(f):
+    @wraps(f)
+    def decorated(*args, **kwargs):
+        if "username" not in session:
+            return redirect(url_for("login"))
+        return f(*args, **kwargs)
+    return decorated
+
+@app.route("/login", methods=["GET", "POST"])
+def login():
+    if request.method == "POST":
+        username = request.form["username"]
+        password = request.form["password"]
+        if username in users and users[username]["password"] == password:
+            session["username"] = username
+            return redirect(url_for("dashboard"))
+        return "Invalid credentials"
+    return '''
+    <form method="POST">
+        <input name="username" placeholder="Username">
+        <input name="password" type="password" placeholder="Password">
+        <button type="submit">Login</button>
+    </form>
+    '''
+
+@app.route("/dashboard")
+@login_required
+def dashboard():
+    return f"Welcome, {session['username']}! <a href='/logout'>Logout</a>"
+
+@app.route("/logout")
+def logout():
+    session.pop("username", None)
+    return redirect(url_for("login"))
+```
+
+</details>
+
+### Exercise 2: Remember Me
+
+Implement a "Remember Me" feature using sessions:
+
+<details>
+<summary>Solution</summary>
+
+```python
+@app.route("/login", methods=["GET", "POST"])
+def login():
+    if request.method == "POST":
+        username = request.form["username"]
+        password = request.form["password"]
+        remember = request.form.get("remember") == "on"
+
+        if username in users and users[username]["password"] == password:
+            session["username"] = username
+            if remember:
+                session.permanent = True
+                app.permanent_session_lifetime = timedelta(days=30)
+            return redirect(url_for("dashboard"))
+    return '''
+    <form method="POST">
+        <input name="username" placeholder="Username">
+        <input name="password" type="password" placeholder="Password">
+        <label><input type="checkbox" name="remember"> Remember me</label>
+        <button type="submit">Login</button>
+    </form>
+    '''
+```
+
+</details>
+
+## Next Steps
+
+- [Sessions](./flask-sessions.md) — session management
+- [Redirect and errors](./flask-redirect-and-errors.md) — handling auth errors
+- [Django Auth](../django/django-auth.md) — Django's auth system

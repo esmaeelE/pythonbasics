@@ -153,3 +153,62 @@ def index():
 
 app.run(host='0.0.0.0', port=81)
 ```
+
+## Exercises
+
+1. Change the route to `/hello` and verify it works at `http://localhost:81/hello`.
+2. Add a second route `/about` that returns a short description of your app.
+3. Change the port to `5000` and confirm the app still runs.
+
+<details>
+<summary>Solutions</summary>
+
+**Exercise 1:** New route `/hello`
+```python
+@app.route('/hello')
+def hello():
+    return 'Hello from Flask!'
+```
+
+**Exercise 2:** About page
+```python
+@app.route('/about')
+def about():
+    return 'This is a demo Flask app built with Python.'
+```
+
+**Exercise 3:** Different port
+```python
+app.run(host='0.0.0.0', port=5000)
+```
+</details>
+
+## Best Practices
+
+- ✅ **Use `debug=True` during development** — auto-reload on file change:
+  ```python
+  app.run(debug=True)
+  ```
+  ⚠️ **Never use `debug=True` in production** — it exposes a Python shell!
+- ✅ **Use environment variables for config:**
+  ```python
+  import os
+  port = int(os.environ.get("PORT", 5000))
+  app.run(port=port)
+  ```
+- ✅ **Bind to `0.0.0.0` only in containers** — locally use `127.0.0.1`
+- ⚠️ **Don't hardcode secrets** — use environment variables or a config file
+
+## Common Pitfalls
+
+- ⚠️ **Port already in use:** `OSError: Address already in use` — change port or kill the process
+- ⚠️ **`ModuleNotFoundError: flask`** — virtual environment not activated
+- ⚠️ **404 on route:** check the URL matches the `@app.route()` exactly (including trailing slash)
+- ⚠️ **Debug mode in production** — security risk, never deploy with `debug=True`
+
+## Next Steps
+
+- [Flask Templates](./flask-tutorial-templates.md) — Render HTML pages
+- [Flask Routes](./flask-tutorial-routes.md) — Dynamic URLs and parameters
+- [Flask HTTP Methods](./flask-http-methods.md) — Handle GET/POST
+- [Testing Flask Apps](./flask-testing.md) — Write automated tests

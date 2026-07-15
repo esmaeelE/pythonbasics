@@ -57,3 +57,48 @@ if __name__ == "__main__":
 If you open a URL like `http://127.0.0.1/example` the method `do_GET()` is called. We send the webpage manually in this method.
 
 The variable `self.path` returns the web browser URL requested. In this case it would be `/example`.
+
+## Practice Exercises
+
+### Exercise 1: Simple API Server
+
+Extend the server to handle a `/api/greet?name=Alice` endpoint that returns JSON:
+
+<details>
+<summary>Solution</summary>
+
+```python
+from http.server import HTTPServer, BaseHTTPRequestHandler
+import json
+from urllib.parse import urlparse, parse_qs
+
+class APIHandler(BaseHTTPRequestHandler):
+    def do_GET(self):
+        parsed = urlparse(self.path)
+
+        if parsed.path == "/api/greet":
+            params = parse_qs(parsed.query)
+            name = params.get("name", ["World"])[0]
+            response = json.dumps({"message": f"Hello, {name}!"})
+
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.end_headers()
+            self.wfile.write(response.encode())
+        else:
+            self.send_response(404)
+            self.end_headers()
+
+if __name__ == "__main__":
+    server = HTTPServer(("127.0.0.1", 8080), APIHandler)
+    print("API running on http://127.0.0.1:8080")
+    server.serve_forever()
+```
+
+</details>
+
+## Next Steps
+
+- [Flask Hello World](../flask/flask-tutorial-hello-world.md) — proper web framework
+- [Flask Routes](../flask/flask-tutorial-routes.md) — URL routing
+- [FastAPI First API](../fastapi/fastapi-first-api.md) — modern API framework

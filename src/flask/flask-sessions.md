@@ -64,3 +64,92 @@ from flask import Flask, session, redirect, url_for, escape, request
 app = Flask(__name__)
 app.secret_key = 'any random string'
 ```
+
+## Practice Exercises
+
+### Exercise 1: Shopping Cart
+
+Implement a session-based shopping cart:
+
+<details>
+<summary>Solution</summary>
+
+```python
+from flask import Flask, session, request, redirect, url_for, jsonify
+
+app = Flask(__name__)
+app.secret_key = "secret-key"
+
+@app.route("/")
+def index():
+    cart = session.get("cart", [])
+    return f"""
+    <h1>Shopping Cart</h1>
+    <p>Items: {cart}</p>
+    <p>Total items: {len(cart)}</p>
+    <a href="/add/milk">Add Milk</a> |
+    <a href="/add/bread">Add Bread</a> |
+    <a href="/clear">Clear Cart</a>
+    """
+
+@app.route("/add/<item>")
+def add_item(item):
+    cart = session.get("cart", [])
+    cart.append(item)
+    session["cart"] = cart
+    return redirect(url_for("index"))
+
+@app.route("/clear")
+def clear_cart():
+    session.pop("cart", None)
+    return redirect(url_for("index"))
+```
+
+</details>
+
+### Exercise 2: Login Counter
+
+Track how many times a user has logged in using sessions:
+
+<details>
+<summary>Solution</summary>
+
+```python
+from flask import Flask, session, redirect, url_for, request
+
+app = Flask(__name__)
+app.secret_key = "secret-key"
+
+@app.route("/", methods=["GET", "POST"])
+def index():
+    if request.method == "POST":
+        session["username"] = request.form["username"]
+        session["login_count"] = session.get("login_count", 0) + 1
+        return redirect(url_for("index"))
+
+    if "username" in session:
+        return f"""
+        <h1>Welcome {session['username']}!</h1>
+        <p>Login count: {session['login_count']}</p>
+        <a href="/logout">Logout</a>
+        """
+    return '''
+        <form method="post">
+            <input name="username" placeholder="Username">
+            <button type="submit">Login</button>
+        </form>
+    '''
+
+@app.route("/logout")
+def logout():
+    session.clear()
+    return redirect(url_for("index"))
+```
+
+</details>
+
+## Next Steps
+
+- [Cookies](./flask-cookies.md) — client-side data
+- [Flask Login](./flask-login.md) — session-based auth
+- [Redirect and errors](./flask-redirect-and-errors.md) — redirects

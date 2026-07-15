@@ -77,3 +77,61 @@ Restart your Python server by clicking the green button and reopen the page — 
 - **Over-encapsulation**: Django includes modules that are not needed for lightweight applications, and is not as lightweight as [Flask](../flask/flask-tutorial-hello-world.md).
 - **Performance disadvantages**: Django's performance is low compared to C and C++, but this is the fault of Python — other Python frameworks will have the same problem when the traffic comes up.
 - **Template issues**: Django's templates implement a complete separation of code and style, and do not allow Python code to appear in templates, which may not be flexible enough for some programmers.
+
+## Practice Exercises
+
+### Exercise 1: Hello World App
+
+Create a Django app that displays "Hello World" at the root URL:
+
+<details>
+<summary>Solution</summary>
+
+```python
+# views.py
+from django.http import HttpResponse
+
+def hello(request):
+    return HttpResponse("Hello World!")
+```
+
+```python
+# urls.py
+from django.urls import path
+from . import views
+
+urlpatterns = [
+    path("", views.hello, name="hello"),
+]
+```
+
+</details>
+
+### Exercise 2: Dynamic URL
+
+Create a view that displays a personalized greeting based on the URL parameter:
+
+<details>
+<summary>Solution</summary>
+
+```python
+# views.py
+def greet(request, name):
+    return HttpResponse(f"Hello, {name}! Welcome to our site.")
+```
+
+```python
+# urls.py
+urlpatterns = [
+    path("greet/<str:name>/", views.greet, name="greet"),
+]
+```
+
+</details>
+
+## Next Steps
+
+- [Django Views](./django-views.md) — FBV and CBV
+- [Django Models](./django-models.md) — Data layer
+- [Django Forms](./django-forms.md) — User input
+- [Flask Hello World](../flask/flask-tutorial-hello-world.md) — Compare with Flask

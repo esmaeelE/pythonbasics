@@ -62,3 +62,72 @@ To configure Apache, you need to tell `mod_wsgi` where your application is locat
 
 </VirtualHost>
 ```
+
+## Practice Exercises
+
+### Exercise 1: Gunicorn Deployment
+
+Set up a Flask app for production with Gunicorn:
+
+<details>
+<summary>Solution</summary>
+
+```python
+# app.py
+from flask import Flask
+
+app = Flask(__name__)
+
+@app.route("/")
+def index():
+    return "Hello from production!"
+```
+
+```bash
+pip install gunicorn
+gunicorn -w 4 -b 0.0.0.0:8000 app:app
+```
+
+Create `gunicorn_config.py` for advanced options:
+
+```python
+bind = "0.0.0.0:8000"
+workers = 4
+timeout = 120
+accesslog = "access.log"
+errorlog = "error.log"
+```
+
+Run with: `gunicorn -c gunicorn_config.py app:app`
+
+</details>
+
+### Exercise 2: Docker Deployment
+
+Create a Dockerfile for your Flask app:
+
+<details>
+<summary>Solution</summary>
+
+```dockerfile
+FROM python:3.11-slim
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY . .
+EXPOSE 5000
+CMD ["gunicorn", "-w", "4", "-b", "0.0.0.0:5000", "app:app"]
+```
+
+```bash
+docker build -t myflaskapp .
+docker run -p 5000:5000 myflaskapp
+```
+
+</details>
+
+## Next Steps
+
+- [Flask Extensions](./flask-extensions.md) — production extensions
+- [Deploy to Heroku](#) — cloud deployment
+- [Logging](#) — production logging

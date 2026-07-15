@@ -37,3 +37,24 @@ The Python community is one of the biggest communities with large activity on St
 ### Career
 
 A career in python can ensure you of great employment opportunities and financially rewarding careers in the field of programming. And since the language is flexible, it also provides you flexibility as to which programming field you are going to pursue. And these are reflected by the growing number of people that are interested in learning Python.
+
+## Why Python beats other languages (quick comparison)
+
+| Task | Python | Java | C++ |
+|------|--------|------|-----|
+| "Hello World" | 1 line | ~5 lines | ~5 lines |
+| Web backend | Flask/FastAPI | Spring | None standard |
+| Data science | Pandas/NumPy | Limited | Limited |
+| ML/AI | scikit-learn/PyTorch | Limited | Limited |
+| Scripting | Excellent | Verbose | Verbose |
+
+Python trades raw speed for **development speed** and **readability** — a great trade for most applications.
+
+## Next Steps
+
+Convinced? Start learning:
+
+1. [Getting Started](./getting-started.md) — install Python
+2. [7 Reasons to Learn Python](./7-reasons-to-learn-python.md) — more motivation
+3. [Variables and Types](./variables.md) — your first concepts
+4. [Modern Python](./modern-python.md) — type hints, dataclasses, f-strings

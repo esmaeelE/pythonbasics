@@ -55,10 +55,64 @@ The technique of slicing is used on the list. It means slice the list, starting 
 
 ## Practice Exercises
 
-1. Given a list with pairs, sort on the first element:
+### Exercise 1: Sort Tuples
+
+Given a list of tuples, sort by the first element, then by the second:
 
 ```python
-x = [ (3,6),(4,7),(5,9),(8,4),(3,1)]
+x = [(3,6), (4,7), (5,9), (8,4), (3,1)]
+# Sort by first element, then second
 ```
 
-2. Now sort on the second element.
+<details>
+<summary>Solution</summary>
+
+```python
+x = [(3,6), (4,7), (5,9), (8,4), (3,1)]
+
+# Sort by first element
+x.sort(key=lambda t: t[0])
+print(x)  # [(3, 6), (3, 1), (4, 7), (5, 9), (8, 4)]
+
+# Sort by second element
+x.sort(key=lambda t: t[1])
+print(x)  # [(3, 1), (8, 4), (3, 6), (4, 7), (5, 9)]
+
+# Sort by first, then second (natural tuple ordering)
+x.sort()
+print(x)  # [(3, 1), (3, 6), (4, 7), (5, 9), (8, 4)]
+```
+
+</details>
+
+### Exercise 2: Sort by Attribute
+
+Sort a list of dictionaries by a specific key:
+
+<details>
+<summary>Solution</summary>
+
+```python
+students = [
+    {"name": "Alice", "grade": 90},
+    {"name": "Bob", "grade": 85},
+    {"name": "Charlie", "grade": 95},
+    {"name": "Diana", "grade": 85},
+]
+
+# Sort by grade (descending)
+by_grade = sorted(students, key=lambda s: s["grade"], reverse=True)
+print([s["name"] for s in by_grade])  # ['Charlie', 'Alice', 'Bob', 'Diana']
+
+# Sort by name
+by_name = sorted(students, key=lambda s: s["name"])
+print([s["name"] for s in by_name])  # ['Alice', 'Bob', 'Charlie', 'Diana']
+```
+
+</details>
+
+## Next Steps
+
+- [Lists](./list.md) — list operations
+- [Dictionaries](./dictionary.md) — dict operations
+- [For Loops](./for-loops.md) — iteration patterns

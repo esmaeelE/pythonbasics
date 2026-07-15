@@ -84,3 +84,76 @@ First, let's talk about security. This is by far the most important benefit of u
 You can still use logic in your templates, but you don't have to worry about XSS attacks and similar things.
 
 Secondly, you can write all your settings in one place. You don't want to mix your application logic with your user-interface code, as it's harder to maintain.
+
+## Practice Exercises
+
+### Exercise 1: Template Variables
+
+Create a template that displays a user's profile information:
+
+<details>
+<summary>Solution</summary>
+
+```python
+# views.py
+def profile(request):
+    context = {
+        "username": "alice",
+        "email": "alice@example.com",
+        "joined": "2024-01-15",
+        "posts_count": 42,
+    }
+    return render(request, "profile.html", context)
+```
+
+```html
+<!-- templates/profile.html -->
+<h1>{{ username }}'s Profile</h1>
+<p>Email: {{ email }}</p>
+<p>Joined: {{ joined }}</p>
+<p>Posts: {{ posts_count }}</p>
+```
+
+</details>
+
+### Exercise 2: Template Tags
+
+Create a template that lists blog posts with pagination:
+
+<details>
+<summary>Solution</summary>
+
+```html
+<!-- templates/post_list.html -->
+<h1>Blog Posts</h1>
+
+{% for post in posts %}
+<article>
+    <h2>{{ post.title }}</h2>
+    <p>{{ post.content|truncatewords:30 }}</p>
+    <small>By {{ post.author }} | {{ post.published|date:"M d, Y" }}</small>
+</article>
+{% empty %}
+<p>No posts yet.</p>
+{% endfor %}
+
+{% if is_paginated %}
+<div class="pagination">
+    {% if page_obj.has_previous %}
+        <a href="?page={{ page_obj.previous_page_number }}">Previous</a>
+    {% endif %}
+    <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+    {% if page_obj.has_next %}
+        <a href="?page={{ page_obj.next_page_number }}">Next</a>
+    {% endif %}
+</div>
+{% endif %}
+```
+
+</details>
+
+## Next Steps
+
+- [Django Views](./django-views.md) — Passing context to templates
+- [Django Forms](./django-forms.md) — Form rendering in templates
+- [Flask Templates](../flask/flask-tutorial-templates.md) — Jinja2 comparison

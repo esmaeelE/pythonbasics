@@ -32,8 +32,52 @@ else:
 
 ## Practice Exercises
 
-1. Find out if regular expressions are case sensitive.
-2. Create a regular expression for phone numbers.
+### Exercise 1: Find Email Addresses
+
+Write a function that extracts all email addresses from a text:
+
+```python
+text = "Contact us at support@example.com or sales@company.org"
+emails = extract_emails(text)
+print(emails)  # ['support@example.com', 'sales@company.org']
+```
+
+<details>
+<summary>Solution</summary>
+
+```python
+import re
+
+def extract_emails(text):
+    pattern = r'[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}'
+    return re.findall(pattern, text)
+
+text = "Contact us at support@example.com or sales@company.org"
+print(extract_emails(text))
+```
+
+</details>
+
+### Exercise 2: Validate Phone Numbers
+
+Write a function that validates phone numbers in format `XXX-XXX-XXXX`:
+
+<details>
+<summary>Solution</summary>
+
+```python
+import re
+
+def is_valid_phone(phone):
+    pattern = r'^\d{3}-\d{3}-\d{4}$'
+    return bool(re.match(pattern, phone))
+
+print(is_valid_phone("123-456-7890"))  # True
+print(is_valid_phone("123-45-67890"))  # False
+print(is_valid_phone("1234567890"))    # False
+```
+
+</details>
 
 ## Frequently Asked Questions
 
@@ -45,3 +89,9 @@ Use `re.match()` or `re.search()` with a pattern string.
 
 **What does re.findall() do?**
 `re.findall()` returns a list of all non-overlapping matches of a pattern in a string.
+
+## Next Steps
+
+- [Python Strings](./strings.md) — string operations
+- [Working With JSON](./json.md) — data parsing
+- [Read File](./read-file.md) — file processing

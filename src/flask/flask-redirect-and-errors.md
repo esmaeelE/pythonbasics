@@ -103,3 +103,75 @@ def success():
 if __name__ == '__main__':
    app.run(debug = True)
 ```
+
+## Practice Exercises
+
+### Exercise 1: Custom Error Pages
+
+Create custom 404 and 500 error pages:
+
+<details>
+<summary>Solution</summary>
+
+```python
+from flask import Flask, render_template
+
+app = Flask(__name__)
+
+@app.errorhandler(404)
+def page_not_found(e):
+    return render_template("404.html"), 404
+
+@app.errorhandler(500)
+def internal_error(e):
+    return render_template("500.html"), 500
+
+@app.route("/")
+def index():
+    return "Home Page"
+```
+
+```html
+<!-- templates/404.html -->
+<h1>404 - Page Not Found</h1>
+<p>The page you're looking for doesn't exist.</p>
+<a href="/">Go Home</a>
+```
+
+</details>
+
+### Exercise 2: Role-Based Redirect
+
+Redirect users based on their role after login:
+
+<details>
+<summary>Solution</summary>
+
+```python
+from flask import Flask, redirect, url_for, request
+
+app = Flask(__name__)
+
+@app.route("/login", methods=["POST"])
+def login():
+    role = request.form.get("role", "user")
+    if role == "admin":
+        return redirect(url_for("admin_dashboard"))
+    return redirect(url_for("user_dashboard"))
+
+@app.route("/admin")
+def admin_dashboard():
+    return "Admin Dashboard"
+
+@app.route("/user")
+def user_dashboard():
+    return "User Dashboard"
+```
+
+</details>
+
+## Next Steps
+
+- [Flask Error Handling](#) — advanced error handling
+- [Flask Login](./flask-login.md) — authentication
+- [Flask Testing](./flask-testing.md) — testing error cases

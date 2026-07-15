@@ -242,3 +242,97 @@ class DevelopmentConfig(object):
         'port': 27017
     }
 ```
+
+## Practice Exercises
+
+### Exercise 1: Project Structure
+
+Create a Flask project with this structure:
+
+```
+myapp/
+├── app.py
+├── config.py
+├── requirements.txt
+└── templates/
+    └── index.html
+```
+
+<details>
+<summary>Solution</summary>
+
+```python
+# app.py
+from flask import Flask, render_template
+from config import Config
+
+def create_app():
+    app = Flask(__name__)
+    app.config.from_object(Config)
+
+    @app.route("/")
+    def index():
+        return render_template("index.html", title="Home")
+
+    return app
+
+if __name__ == "__main__":
+    app = create_app()
+    app.run(debug=True)
+```
+
+```python
+# config.py
+class Config:
+    SECRET_KEY = "dev-secret-key"
+    DEBUG = True
+```
+
+```
+# requirements.txt
+Flask==3.0.0
+```
+
+</details>
+
+### Exercise 2: Environment-Based Config
+
+Set up config for development, testing, and production:
+
+<details>
+<summary>Solution</summary>
+
+```python
+# config.py
+import os
+
+class Config:
+    SECRET_KEY = os.environ.get("SECRET_KEY", "dev-secret")
+    SQLALCHEMY_TRACK_MODIFICATIONS = False
+
+class DevelopmentConfig(Config):
+    DEBUG = True
+    SQLALCHEMY_DATABASE_URI = "sqlite:///dev.db"
+
+class TestingConfig(Config):
+    TESTING = True
+    SQLALCHEMY_DATABASE_URI = "sqlite:///:memory:"
+
+class ProductionConfig(Config):
+    SQLALCHEMY_DATABASE_URI = os.environ.get("DATABASE_URL")
+
+config = {
+    "development": DevelopmentConfig,
+    "testing": TestingConfig,
+    "production": ProductionConfig,
+    "default": DevelopmentConfig,
+}
+```
+
+</details>
+
+## Next Steps
+
+- [Flask Blueprints](#) — modular applications
+- [Flask Testing](./flask-testing.md) — testing structure
+- [Deploy Flask App](./deploy-flask-app.md) — production deployment

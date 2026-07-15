@@ -4,6 +4,16 @@ In Python the `if` statement is used for conditional execution or branching. An 
 
 The if statement may be combined with operators such as equality (`==`), greater than (`>=`), smaller than (`<=`) and not equal (`!=`). Conditions may be combined using the keywords `or` and `and`.
 
+## Learning Objectives
+
+After this chapter, you will be able to:
+- Use `if`, `elif`, `else` for conditional logic
+- Combine conditions with `and`, `or`, `not`
+- Understand Python's indentation-based blocks
+- Write interactive programs with conditionals
+
+**Prerequisites:** [Variables and Types](./variables.md)
+
 ## Basic if statement
 
 An if statement evaluates data (a condition) and makes a choice. Let's have a look at a basic if statement. In its basic form it looks like this:
@@ -73,3 +83,62 @@ else:
 
 1. Make a program that asks for a number between 1 and 10. If the number is out of range the program should display "invalid number".
 2. Make a program that asks for a password.
+
+<details>
+<summary>Solutions</summary>
+
+**Exercise 1:** Number between 1 and 10
+```python
+number = int(input("Enter a number (1-10): "))
+
+if 1 <= number <= 10:
+    print("Valid number!")
+else:
+    print("invalid number")
+```
+
+**Exercise 2:** Password check
+```python
+password = input("Enter password: ")
+
+if password == "secret123":
+    print("Access granted")
+elif password == "admin":
+    print("Admin access granted")
+else:
+    print("Access denied")
+```
+</details>
+
+## Comparison & Logical Operators
+
+| Operator | Meaning | Example |
+|----------|---------|---------|
+| `==` | Equal | `x == 5` |
+| `!=` | Not equal | `x != 5` |
+| `>` | Greater | `x > 5` |
+| `<` | Less | `x < 5` |
+| `>=` | Greater or equal | `x >= 5` |
+| `<=` | Less or equal | `x <= 5` |
+| `and` | Both true | `x > 0 and x < 10` |
+| `or` | Either true | `x < 0 or x > 10` |
+| `not` | Negation | `not x == 5` |
+
+## Best Practices
+
+- ✅ **Use chained comparisons:** `if 1 <= x <= 10:` (cleaner than `1 <= x and x <= 10`)
+- ✅ **Use truthiness:** `if mylist:` instead of `if len(mylist) > 0:`
+- ✅ **Early return:** reduce nesting with guards
+- ⚠️ **`==` not `=`** in conditions (common typo)
+
+## Common Pitfalls
+
+- ⚠️ **`=` vs `==`:** `if x = 5:` is a syntax error (assignment in condition)
+- ⚠️ **Type comparison:** `"5" == 5` is `False` — strings and ints differ
+- ⚠️ **Float equality:** avoid `if x == 0.1 + 0.2` (use `math.isclose()`)
+
+## Next Steps
+
+- [For Loops](./for-loops.md) — Iterate with conditions
+- [While Loops](./while-loop.md) — Condition-controlled loops
+- [Pattern Matching (match/case)](./pattern-matching.md) — Modern alternative

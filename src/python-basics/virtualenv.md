@@ -43,6 +43,56 @@ deactivate
 
 You can create as many virtual environments as you want. Every project should have its own virtualenv because it needs specific modules that need not be installed system wide.
 
-## Practice Exercise
+## Practice Exercises
 
-Set up a new virtual environment for a project and activate it. Install a module using pip.
+### Exercise 1: Project Setup
+
+Set up a complete project with virtualenv:
+
+```bash
+# Create project directory
+mkdir myproject && cd myproject
+
+# Create and activate virtualenv
+python3 -m venv venv
+source venv/bin/activate
+
+# Install packages
+pip install requests flask
+
+# Save dependencies
+pip freeze > requirements.txt
+
+# Deactivate
+deactivate
+```
+
+### Exercise 2: Requirements File
+
+Create a `requirements.txt` and install from it:
+
+<details>
+<summary>Solution</summary>
+
+```bash
+# Create requirements.txt
+echo "requests>=2.28
+flask>=2.0
+pytest>=7.0" > requirements.txt
+
+# Create new environment and install
+python3 -m venv newenv
+source newenv/bin/activate
+pip install -r requirements.txt
+
+# Verify
+pip list
+```
+
+</details>
+
+## Next Steps
+
+- [pip and pypi](./how-to-use-pip-and-pypi.md) — package management
+- [Modules and Packages](./modules.md) — import system
+- [Execute Python scripts](./execute-python-scripts.md) — running code

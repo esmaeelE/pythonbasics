@@ -67,3 +67,96 @@ def upload_file():
 if __name__ == '__main__':
    app.run(debug = True)
 ```
+
+## Practice Exercises
+
+### Exercise 1: Image Upload with Preview
+
+Create an image upload form that shows a preview before saving:
+
+<details>
+<summary>Solution</summary>
+
+```python
+import os
+from flask import Flask, render_template, request, redirect, url_for
+from werkzeug.utils import secure_filename
+
+app = Flask(__name__)
+app.config["UPLOAD_FOLDER"] = "uploads"
+app.config["MAX_CONTENT_LENGTH"] = 5 * 1024 * 1024  # 5MB limit
+os.makedirs("uploads", exist_ok=True)
+
+ALLOWED_EXTENSIONS = {"png", "jpg", "jpeg", "gif"}
+
+def allowed_file(filename):
+    return "." in filename and filename.rsplit(".", 1)[1].lower() in ALLOWED_EXTENSIONS
+
+@app.route("/", methods=["GET", "POST"])
+def upload():
+    if request.method == "POST":
+        file = request.files.get("file")
+        if file and allowed_file(file.filename):
+            filename = secure_filename(file.filename)
+            file.save(os.path.join(app.config["UPLOAD_FOLDER"], filename))
+            return redirect(url_for("uploaded", filename=filename))
+        return "Invalid file type"
+    return '''
+    <form method="POST" enctype="multipart/form-data">
+        <input type="file" name="file" accept="image/*">
+        <button type="submit">Upload</button>
+    </form>
+    '''
+
+@app.route("/uploaded/<filename>")
+def uploaded(filename):
+    return f'''
+    <h1>Uploaded: {filename}</h1>
+    <img src="/uploads/{filename}" style="max-width:400px">
+    '''
+```
+
+</details>
+
+### Exercise 2: Multiple File Upload
+
+Allow users to upload multiple files at once:
+
+<details>
+<summary>Solution</summary>
+
+```python
+from flask import Flask, request
+from werkzeug.utils import secure_filename
+import os
+
+app = Flask(__name__)
+app.config["UPLOAD_FOLDER"] = "uploads"
+os.makedirs("uploads", exist_ok=True)
+
+@app.route("/upload-multiple", methods=["POST"])
+def upload_multiple():
+    files = request.files.getlist("files")
+    uploaded = []
+    for file in files:
+        if file.filename:
+            filename = secure_filename(file.filename)
+            file.save(os.path.join(app.config["UPLOAD_FOLDER"], filename))
+            uploaded.append(filename)
+    return f"Uploaded {len(uploaded)} files: {', '.join(uploaded)}"
+```
+
+```html
+<form method="POST" enctype="multipart/form-data" action="/upload-multiple">
+    <input type="file" name="files" multiple>
+    <button type="submit">Upload All</button>
+</form>
+```
+
+</details>
+
+## Next Steps
+
+- [Flask Static Files](./flask-static-files.md) — serving uploaded files
+- [Flask Forms](./flask-template-data.md) — form handling
+- [FastAPI Request Body](../fastapi/fastapi-request-body.md) — JSON APIs

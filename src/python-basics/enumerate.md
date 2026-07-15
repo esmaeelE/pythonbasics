@@ -96,3 +96,55 @@ It adds a counter to an iterable, returning pairs of `(index, value)`.
 
 **How do you get both index and value in a for loop?**
 `for i, val in enumerate(my_list):` gives you both the index and value.
+
+## Practice Exercises
+
+### Exercise 1: Numbered List
+
+Use `enumerate()` to print a numbered shopping list:
+
+```python
+items = ["milk", "eggs", "bread", "butter"]
+# Output:
+# 1. milk
+# 2. eggs
+# 3. bread
+# 4. butter
+```
+
+<details>
+<summary>Solution</summary>
+
+```python
+items = ["milk", "eggs", "bread", "butter"]
+for i, item in enumerate(items, 1):
+    print(f"{i}. {item}")
+```
+
+</details>
+
+### Exercise 2: Find Index
+
+Use `enumerate()` to find the index of the first even number:
+
+<details>
+<summary>Solution</summary>
+
+```python
+def find_first_even(numbers):
+    for i, num in enumerate(numbers):
+        if num % 2 == 0:
+            return i
+    return -1
+
+print(find_first_even([1, 3, 4, 7]))  # 2
+print(find_first_even([1, 3, 5, 7]))  # -1
+```
+
+</details>
+
+## Next Steps
+
+- [For Loops](./for-loops.md) — loop patterns
+- [Lists](./list.md) — list operations
+- [Range() function](./range-function.md) — generating number sequences

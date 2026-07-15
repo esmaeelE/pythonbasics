@@ -67,6 +67,47 @@ print(x[0:3])
 2. Try to print the word 'lucky' inside `s`.
 3. Try to print the day, month, year in the form "Today is 2/2/2016".
 
+<details>
+<summary>Solutions</summary>
+
+**Exercise 1:** Display favourite actor/actress
+```python
+actor = "Meryl Streep"
+print(f"My favourite actress is {actor}.")
+```
+
+**Exercise 2:** Print 'lucky' inside `s`
+```python
+s = "My lucky number is 7"
+print(s[3:8])  # 'lucky' (characters 3 to 7)
+# Or find the substring
+print(s[s.find("lucky"):s.find("lucky")+5])  # 'lucky'
+```
+
+**Exercise 3:** Print date as "Today is 2/2/2016"
+```python
+day, month, year = 2, 2, 2016
+print(f"Today is {day}/{month}/{year}")  # Today is 2/2/2016
+```
+</details>
+
+## Best Practices
+
+- ✅ **Use f-strings** for formatting (Python 3.6+): `f"Hello, {name}"`
+- ✅ **Use triple quotes** for multi-line strings: `"""..."""`
+- ⚠️ **Use `.join()` for many concatenations** (faster than `+` in loops):
+  ```python
+  words = ["hello", "world", "python"]
+  sentence = " ".join(words)  # "hello world python"
+  ```
+- ⚠️ **Strings are immutable** — methods like `.replace()` return new strings, not modify in-place
+
+## Common Pitfalls
+
+- ⚠️ **Index out of range:** `s[10]` on a 5-char string raises `IndexError`
+- ⚠️ **Mutating a string:** `s[0] = "X"` fails — use slicing/concatenation instead
+- ⚠️ **`==` vs `is`:** use `==` for value comparison, never `is` for strings
+
 ## Frequently Asked Questions
 
 **How do you create a string in Python?**
@@ -77,3 +118,9 @@ Use the `+` operator: `"hello" + " world"`, or use f-strings: `f"{a} {b}"`.
 
 **How do you find the length of a string?**
 Use the built-in `len()` function: `len("hello")` returns 5.
+
+## Next Steps
+
+- [String Methods: replace, join, split, find](./replace.md) — More string operations
+- [Regular Expressions](./regular-expressions.md) — Pattern matching in text
+- [Modern Python: f-Strings](./modern-python.md) — Advanced formatting

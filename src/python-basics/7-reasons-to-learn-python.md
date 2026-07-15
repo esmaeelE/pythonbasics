@@ -54,15 +54,20 @@ Second, developers who work with Data Science, Machine Learning and web developm
 
 ## Exercise
 
-Complete the function that returns the sum of all even numbers in a list:
+Reflect on your own goals: which of the 7 reasons resonates most with you? Write down one project you'd like to build after learning Python (e.g., "analyze my sports data", "build a personal website", "automate a boring task").
 
-```python
-def sum_even(numbers):
-    total = 0
-    for n in numbers:
-        if n ___ 2 == 0:
-            total ___
-    return total
-```
+<details>
+<summary>Example answer</summary>
 
-Hint: use `%` to check if a number is even, and add to `total` with `+=`.
+> I want to learn Python for **Data Science & Machine Learning** — my goal is to build a model that predicts house prices in my city using public data. After this book, I'll start with [Pandas](../pandas/index.md) and [Machine Learning](../machine-learning/index.md).
+
+</details>
+
+## Next Steps
+
+Ready to start? Follow the learning path:
+
+1. [Getting Started](./getting-started.md) — install Python and run your first script
+2. [Variables and Types](./variables.md) — store and use data
+3. [Functions](./functions.md) — organize your code
+4. Pick a path: [Flask](../flask/index.md) · [Pandas](../pandas/index.md) · [PyQt](../pyqt-gui/index.md) · [Selenium](../selenium/index.md)

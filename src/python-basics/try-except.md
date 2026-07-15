@@ -282,6 +282,63 @@ It is good practice to put all user-defined exceptions in a separate file (`exce
 2. Can try-except catch the error if a file can't be opened?
 3. When would you not use try-except?
 
+<details>
+<summary>Solutions</summary>
+
+**Exercise 1:** Yes — wrap `int(input())`
+```python
+try:
+    x = int(input("Number: "))
+    print(x * 2)
+except ValueError:
+    print("That's not a number!")
+```
+
+**Exercise 2:** Yes — catch `FileNotFoundError`
+```python
+try:
+    with open("missing.txt") as f:
+        print(f.read())
+except FileNotFoundError:
+    print("File does not exist")
+```
+
+**Exercise 3:** Don't use try-except for:
+- Expected control flow (use `if` instead of catching `KeyError`/`AttributeError` defensively)
+- Syntax errors (fix the code)
+- Hiding bugs with bare `except:` (always catch specific exceptions)
+</details>
+
+## Best Practices
+
+- ✅ **Catch specific exceptions** — `except ValueError:` not bare `except:`
+- ✅ **Use `else` for success-only code** — keeps try block minimal
+- ✅ **Use `finally` or `with` for cleanup** — close files, release resources
+- ⚠️ **Never use bare `except:`** — it catches `KeyboardInterrupt`, `SystemExit`
+- ⚠️ **Don't swallow errors silently** — at least log them
+
+```python
+# ❌ Bad
+try:
+    do_something()
+except:
+    pass
+
+# ✅ Good
+try:
+    do_something()
+except SpecificError as e:
+    logger.error(f"Failed: {e}")
+    raise  # or handle gracefully
+```
+
+## Common Pitfalls
+
+- ⚠️ **Bare `except:` catches everything** — including Ctrl+C interrupts
+- ⚠️ **Catching too broadly:** `except Exception:` hides real bugs
+- ⚠️ **Modifying state in try then failing:** use `finally` for cleanup
+- ⚠️ **`else` vs `finally`:** `else` only on success, `finally` always
+
 ## Frequently Asked Questions
 
 **What is try/except in Python?**
@@ -292,3 +349,10 @@ try/except handles exceptions (errors) so your program does not crash unexpected
 
 **What is the finally clause?**
 Code in `finally` always runs whether or not an exception occurred.
+
+## Next Steps
+
+- [Context Managers](./context-managers.md) — `with` handles cleanup automatically
+- [Testing & Debugging](./testing.md) — `pytest.raises()` for exceptions
+- [Read File in Python](./read-file.md) — File operations that raise errors
+- [Scope of Variables](./scope.md) — `UnboundLocalError` handling

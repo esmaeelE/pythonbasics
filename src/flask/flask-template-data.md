@@ -73,3 +73,88 @@ Run the Python script and enter the URL `localhost:5000/` in the browser.
 Then click submit, it will output the data in the template:
 
 ![show flask template data (result.html)](https://pythonbasics.org/wp-content/uploads/2020/02/flask-template-data.png)
+
+## Practice Exercises
+
+### Exercise 1: Product Form
+
+Create a form that accepts product name, price, and quantity, then displays the total cost:
+
+<details>
+<summary>Solution</summary>
+
+```python
+from flask import Flask, render_template, request
+
+app = Flask(__name__)
+
+@app.route("/")
+def form():
+    return render_template("product_form.html")
+
+@app.route("/total", methods=["POST"])
+def total():
+    name = request.form["name"]
+    price = float(request.form["price"])
+    quantity = int(request.form["quantity"])
+    total_cost = price * quantity
+    return render_template("total.html",
+                           name=name, price=price,
+                           quantity=quantity, total=total_cost)
+```
+
+```html
+<!-- templates/product_form.html -->
+<form action="/total" method="POST">
+    <p>Product: <input type="text" name="name"></p>
+    <p>Price: <input type="number" step="0.01" name="price"></p>
+    <p>Quantity: <input type="number" name="quantity"></p>
+    <p><input type="submit" value="Calculate"></p>
+</form>
+```
+
+```html
+<!-- templates/total.html -->
+<h1>Order Summary</h1>
+<p>Product: {{ name }}</p>
+<p>Price: ${{ "%.2f"|format(price) }}</p>
+<p>Quantity: {{ quantity }}</p>
+<p><strong>Total: ${{ "%.2f"|format(total) }}</strong></p>
+```
+
+</details>
+
+### Exercise 2: Template Filters
+
+Use Jinja2 filters to format data in a template:
+
+<details>
+<summary>Solution</summary>
+
+```python
+@app.route("/dashboard")
+def dashboard():
+    data = {
+        "users": ["alice", "bob", "charlie"],
+        "total_sales": 12345.6789,
+        "timestamp": "2024-01-15T10:30:00"
+    }
+    return render_template("dashboard.html", **data)
+```
+
+```html
+<!-- templates/dashboard.html -->
+<h1>Dashboard</h1>
+<p>Users: {{ users | join(', ') }}</p>
+<p>Sales: ${{ total_sales | round(2) }}</p>
+<p>Count: {{ users | length }}</p>
+<p>Time: {{ timestamp | replace('T', ' ') }}</p>
+```
+
+</details>
+
+## Next Steps
+
+- [Template Inheritance](./flask-tutorial-templates.md) — base templates
+- [Sessions](./flask-sessions.md) — storing user data
+- [FastAPI Request Body](../fastapi/fastapi-request-body.md) — JSON APIs

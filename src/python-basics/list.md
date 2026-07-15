@@ -4,6 +4,16 @@ A list can be seen as a collection: it can hold many variables. Lists resemble p
 
 Lists can hold all kinds of variables: integers (whole numbers), floats, characters, texts and many more.
 
+## Learning Objectives
+
+After this chapter, you will be able to:
+- Create lists with `[]` and access elements by index
+- Use negative indices and slicing
+- Add, remove, and modify list elements
+- Iterate over lists with for loops
+
+**Prerequisites:** [Variables and Types](./variables.md)
+
 ## Creating a list
 
 Let's create an empty list. To define an empty list you should use brackets — brackets tell Python that the object is a list.
@@ -49,3 +59,73 @@ print(list2[-1])
 1. Make a program that displays the states in the U.S.
 2. Print the last item of a list using a negative index.
 3. Compute the sum, min, and max of a numeric list.
+
+<details>
+<summary>Solutions</summary>
+
+**Exercise 1:** Display U.S. states
+```python
+states = ["California", "Texas", "Florida", "New York", "Illinois"]
+for state in states:
+    print(state)
+```
+
+**Exercise 2:** Print last item with negative index
+```python
+fruits = ["apple", "banana", "cherry"]
+print(fruits[-1])  # cherry (last element)
+```
+
+**Exercise 3:** Sum, min, max of numeric list
+```python
+numbers = [1, 3, 4, 6, 4, 7, 8, 2, 3]
+print(f"Sum: {sum(numbers)}")    # 38
+print(f"Min: {min(numbers)}")    # 1
+print(f"Max: {max(numbers)}")    # 8
+```
+</details>
+
+## Common List Methods
+
+| Method | Description |
+|--------|-------------|
+| `append(x)` | Add `x` to end |
+| `extend(iterable)` | Add all items from iterable |
+| `insert(i, x)` | Insert `x` at index `i` |
+| `remove(x)` | Remove first item equal to `x` |
+| `pop(i)` | Remove and return item at `i` (default last) |
+| `clear()` | Remove all items |
+| `index(x)` | Return index of first `x` |
+| `count(x)` | Count occurrences of `x` |
+| `sort()` | Sort in place |
+| `reverse()` | Reverse in place |
+| `copy()` | Shallow copy |
+
+## Best Practices
+
+- ✅ **Use list comprehensions** for transformations:
+  ```python
+  squares = [x**2 for x in range(10)]
+  ```
+- ✅ **Prefer `.append()` over `+`** in loops (faster)
+- ⚠️ **Don't modify a list while iterating** — iterate over a copy: `for x in mylist[:]:`
+- ⚠️ **`list` is a built-in name** — avoid naming variables `list`
+
+## Common Pitfalls
+
+- ⚠️ **`list.append()` returns `None`** — don't do `new_list = mylist.append(x)`
+- ⚠️ **Shallow copy gotcha:**
+  ```python
+  a = [[1, 2], [3, 4]]
+  b = a.copy()  # Shallow copy
+  b[0][0] = 99  # Modifies a too! (b[0] is same object)
+  # Use copy.deepcopy() for nested structures
+  ```
+- ⚠️ **IndexError on empty list:** `mylist[0]` fails if empty
+
+## Next Steps
+
+- [List operations](./list-operations.md) — Advanced manipulation
+- [Sort a List](./sort-list.md) — Ordering elements
+- [Slice Lists/Arrays](./slices.md) — Substring-like slicing
+- [Dictionaries](./dictionary.md) — Key-value collections

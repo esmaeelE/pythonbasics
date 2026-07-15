@@ -47,3 +47,62 @@ obj = json.loads(data)
 print('$ ' + obj['price'])
 print('$ ' + obj['volume'])
 ```
+
+## Practice Exercises
+
+### Exercise 1: JSON to Dict
+
+Convert this JSON string to a Python dictionary and access nested data:
+
+```python
+json_str = '{"name": "Alice", "scores": {"math": 95, "science": 88}}'
+```
+
+<details>
+<summary>Solution</summary>
+
+```python
+import json
+
+json_str = '{"name": "Alice", "scores": {"math": 95, "science": 88}}'
+data = json.loads(json_str)
+
+print(data["name"])           # Alice
+print(data["scores"]["math"]) # 95
+```
+
+</details>
+
+### Exercise 2: Dict to JSON
+
+Create a dictionary with a list of users and convert to formatted JSON:
+
+<details>
+<summary>Solution</summary>
+
+```python
+import json
+
+data = {
+    "users": [
+        {"name": "Alice", "age": 30},
+        {"name": "Bob", "age": 25},
+    ]
+}
+
+# Convert to formatted JSON string
+json_str = json.dumps(data, indent=2)
+print(json_str)
+
+# Write to file
+with open("users.json", "w") as f:
+    json.dump(data, f, indent=2)
+```
+
+</details>
+
+## Next Steps
+
+- [Reading JSON from a file](./read-json-file.md) — file I/O
+- [Working With JSON](./json.md) — more JSON patterns
+- [Read File](./read-file.md) — file operations

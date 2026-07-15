@@ -1,10 +1,19 @@
 [book]
 title = "Python Basics"
-description = "Practical Python tutorials with working examples — from the basics to Flask, Pandas, machine learning and more."
+description = "Practical Python tutorials with working examples — from the basics to Flask, Pandas, machine learning and more. Enhanced with modern Python features, exercises, and structured learning paths."
 authors = ["pythonbasics.org"]
 language = "en"
 src = "src"
 
 [output.html]
 default-theme = "light"
-git-repository-url = ""
+git-repository-url = "https://github.com/yourusername/pythonbasics"
+edit-url-template = "https://github.com/yourusername/pythonbasics/edit/main/src/{path}"
+site-url = "https://yourusername.github.io/pythonbasics/"
+no-section-label = true
+
+[output.html.redirect]
+"/README.html" = "/index.html"
+
+[rust]
+edition = "2021"

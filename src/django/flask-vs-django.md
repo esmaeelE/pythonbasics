@@ -84,3 +84,68 @@ The key differences are:
 Django is a framework designed from the ground up for the Web. Flask, on the other hand, was designed to be as generic as possible, making it ideal for anything from a simple API wrapper to a complex full-stack web application.
 
 This makes sense when comparing the features of the two frameworks: Django has add-ons for user accounts and permissions, templating and error handling that are simply not present in Flask. Flask is leaner and only includes the features it needs for web applications.
+
+## Practice Exercises
+
+### Exercise 1: Framework Choice
+
+For each scenario, choose Django or Flask and explain why:
+
+1. Building a blog with user authentication
+2. Creating a REST API for an ML model
+3. Building a company intranet portal
+4. Prototyping a simple URL shortener
+
+<details>
+<summary>Solution</summary>
+
+1. **Django** — built-in auth, admin, ORM for blog models
+2. **Flask** — lightweight, easy to integrate with ML libraries
+3. **Django** — admin panel, user management, permissions
+4. **Flask** — simple to set up, minimal boilerplate
+
+</details>
+
+### Exercise 2: Hello World Comparison
+
+Write the minimum code for "Hello World" in both frameworks:
+
+<details>
+<summary>Solution</summary>
+
+**Flask:**
+```python
+from flask import Flask
+app = Flask(__name__)
+
+@app.route("/")
+def hello():
+    return "Hello World!"
+```
+
+**Django:**
+```python
+# views.py
+from django.http import HttpResponse
+
+def hello(request):
+    return HttpResponse("Hello World!")
+```
+
+```python
+# urls.py
+from django.urls import path
+from . import views
+
+urlpatterns = [
+    path("", views.hello),
+]
+```
+
+</details>
+
+## Next Steps
+
+- [Django Web App](./django-web-app.md) — Build with Django
+- [Flask Hello World](../flask/flask-tutorial-hello-world.md) — Build with Flask
+- [FastAPI First API](../fastapi/fastapi-first-api.md) — Modern alternative

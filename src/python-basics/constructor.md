@@ -69,3 +69,92 @@ print(bob.arms)
 ```
 
 Creating multiple objects from one class will call the same constructor each time, but each object gets its own independent copy of the variables.
+
+## Practice Exercises
+
+### Exercise 1: Bank Account
+
+Create a `BankAccount` class with a constructor that initializes a balance and tracks transactions:
+
+```python
+account = BankAccount("Alice", 1000)
+account.deposit(500)
+account.withdraw(200)
+print(account.balance)  # 1300
+print(account.history)  # ['Created with 1000', 'Deposited 500', 'Withdrew 200']
+```
+
+<details>
+<summary>Solution</summary>
+
+```python
+class BankAccount:
+    def __init__(self, owner, balance=0):
+        self.owner = owner
+        self.balance = balance
+        self.history = [f"Created with {balance}"]
+
+    def deposit(self, amount):
+        self.balance += amount
+        self.history.append(f"Deposited {amount}")
+
+    def withdraw(self, amount):
+        if amount > self.balance:
+            print("Insufficient funds")
+            return
+        self.balance -= amount
+        self.history.append(f"Withdrew {amount}")
+
+    def print_history(self):
+        for entry in self.history:
+            print(entry)
+
+account = BankAccount("Alice", 1000)
+account.deposit(500)
+account.withdraw(200)
+print(account.balance)  # 1300
+account.print_history()
+```
+
+</details>
+
+### Exercise 2: Car Class
+
+Create a `Car` class with constructor parameters for make, model, and year. Add a method `age()` that returns the car's age:
+
+<details>
+<summary>Solution</summary>
+
+```python
+from datetime import datetime
+
+class Car:
+    def __init__(self, make, model, year):
+        self.make = make
+        self.model = model
+        self.year = year
+        self.mileage = 0
+
+    def age(self):
+        return datetime.now().year - self.year
+
+    def drive(self, miles):
+        self.mileage += miles
+
+    def __repr__(self):
+        return f"{self.year} {self.make} {self.model}"
+
+car = Car("Toyota", "Camry", 2020)
+print(car)           # 2020 Toyota Camry
+print(car.age())     # 6
+car.drive(50000)
+print(car.mileage)   # 50000
+```
+
+</details>
+
+## Next Steps
+
+- [Classes and Objects](./class.md) — class basics
+- [Getter and Setter](./getter-and-setter.md) — attribute access
+- [Inheritance](./inheritance.md) — extending classes

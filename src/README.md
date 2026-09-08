@@ -194,3 +194,188 @@ cd pythonbasics
 ---
 
 *Based on tutorials from [pythonbasics.org](https://pythonbasics.org), enhanced with modern Python practices, exercises, and structured learning paths.*
+
+
+
+
+    https://wiki.python.org/moin/
+    https://python.coderz.ir/index.html
+    https://awesome-python.com/
+    https://wiki.python.org/moin/BeginnersGuide/Programmers
+    https://realpython.com/python-coding-setup-windows/
+    https://www.fullstackpython.com/
+    https://www.pythontutorial.net/
+    http://talks.nicklamuro.com/vim_tmux
+
+
+
+
+#+begin_src python :results output
+#print("hello")
+#for item in range (5):
+#    print(item)
+
+mydict = {
+    'Ali': 20,
+    'zahra': 11,
+    'hassan': 17
+}
+#print (mydict["zahra"])
+
+
+#for name in mydict.keys():
+#    print(name, mydict[name])
+#for name, grade in mydict.items():
+#    print(name, grade)
+#    if grade == 20:
+#        print(name, "is the perfect one")
+#
+#if 20 in mydict.values():
+#    print("we have a perfect")
+import sys
+from pprint import pprint
+
+
+#print ( dir(sys) )
+mylsit = [1,2,3]
+mylsit = [1,2,3, 4,5,6,7,8,9,10,4,5,6,7,8,9,0,]
+mytup = (1,2,3)
+
+print (sys.getsizeof(mylsit))
+print (sys.getsizeof(mytup))
+print (sys.version)
+# pprint( dir(sys)   )
+#+end_src
+
+#+RESULTS:
+: 216
+: 64
+: 3.9.2 (default, Feb 28 2021, 17:03:44)
+: [GCC 10.2.1 20210110]
+
+
+
+
+And another datastructure is dictionary
+items returen two variable
+
+
+
+
+
+`help()` module
+
+This is a wrapper around pydoc.help that provides a helpful message
+ |  when 'help' is typed at the Python interactive prompt.
+ |
+ |  Calling help() at the Python prompt starts an interactive help session.
+ |  Calling help(thing) prints help for the python object 'thing'.
+
+#+begin_src python :results output
+#help(help)
+#help(dir)
+import sys
+from pprint import pprint
+#pprint (dir(sys))
+print(sys.version)
+#+end_src
+
+#+RESULTS:
+: 3.9.2 (default, Feb 28 2021, 17:03:44)
+: [GCC 10.2.1 20210110]
+
+
+help for write module in file processing how to findout
+
+Unix-like OS is a standard OS.
+
+Dict is non-umeratable but iteratable
+
+
+نمودار درختی
+در کلاس تعریف می‌کنیم و در init این‌ها را قرار می‌دهیم.
+
+
+node1 :{
+  r: node2
+  l: node3
+  v: 6
+
+}
+
+
+
+node2 :{
+  r: node3
+  l: node5
+  v: 99
+ }
+
+
+
+
+ تابع: کدهایی که افراد دیگر نوشته اند برای استفادهٔ مجدد
+ ماژول: سطح بالاتر، مجموعه‌ای از متغیر،‌کلاس، تابع دسته بندی شده در یک فایل مستقل پایتون
+
+ سه مدل ماژول داریم
+
+1. ماژول استاندارد پایتون
+   built-in functions: print, len, type,
+   built-in packages os, sys
+
+
+2. افراد دیگر نوشتن جز پایتون نیست. جنگو با pip نصب می‌کنیم.
+
+3.  خودمان نوشتیم
+
+
+import keyword
+import sys
+
+تابع درونی پایتون dir
+
+لیست چیزهای درون ماژول را می‌دهد
+
+help(sys) : تمام چیزهای درون  را نشان می‌دهد
+
+مشابه manpage
+
+getsizeof (object)
+
+در نسخه‌های جدید پایتون فرایند optimeize دقیق انجام شده و اندازهٔ متغیرها کمتر شده است.
+
+لیست برای تغییر دادن است
+
+
+وقتی میزان استفاده از حافظه مهم است
+از tuple به جای لیست استفاده کنیم.
+چون لیست دارای متد‌هایی اضافه‌تر برای تغییر دادن درون چیز است.
+می‌شود با متد getsizeof بررسی کرد که اندازهٔ واقعی چیز چند است.
+
+
+link shortner
+
+
+https://docs.djangoproject.com/en/4.1/intro/
+
+https://masteringbackend.com/posts/django-tutorial-the-ultimate-guide/ https://www.w3schools.com/django/index.php https://realpython.com/tutorials/django/ https://developer.mozilla.org/en-US/docs/Learn/Server-side#learning_pathway
+
+https://learndjango.com/
+
+https://www.youtube.com/playlist?list=PL8oRZVu1TnSJdnbFLDoXKPkd_5gdaAu-z
+
+https://www.tutorialspoint.com/django/index.htm#
+
+
+
+everything in python is object even int and function
+
+all things that have __(dunder) is callable
+
+list and dict by reference, non hasable
+
+int32: number int64: string
+
+
+
+

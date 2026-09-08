@@ -7,13 +7,10 @@ src = "src"
 
 [output.html]
 default-theme = "light"
-git-repository-url = "https://github.com/yourusername/pythonbasics"
-edit-url-template = "https://github.com/yourusername/pythonbasics/edit/main/src/{path}"
-site-url = "https://yourusername.github.io/pythonbasics/"
+git-repository-url = "https://github.com/esmaeelE/pythonbasics"
+edit-url-template = "https://github.com/esmaeelE/pythonbasics/edit/main/src/{path}"
+site-url = "https://esmaeelE.github.io/pythonbasics/"
 no-section-label = true
 
 [output.html.redirect]
 "/README.html" = "/index.html"
-
-[rust]
-edition = "2021"
